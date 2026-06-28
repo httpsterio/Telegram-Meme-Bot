@@ -1,0 +1,17 @@
+[Unit]
+Description=Meme archive bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=sami
+WorkingDirectory=/opt/memebot
+EnvironmentFile=/opt/memebot/.env
+LoadCredentialEncrypted=bot_token:/etc/memebot/bot_token.cred
+ExecStart=/home/sami/.local/bin/uv run python bot.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
